@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Talabat2.Core/Talabat2.Core.csproj" />
+  <Project Path="Talabat2.Repository/Talabat2.Repository.csproj" />
+  <Project Path="Talabat2.Services/Talabat2.Services.csproj" />
+  <Project Path="Talabat2/Talabat2.apis.csproj" />
+</Solution>
