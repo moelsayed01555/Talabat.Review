@@ -29,7 +29,7 @@ namespace Talabat2.Repository.Data.Configurations
                 .WithMany()
                 .HasForeignKey(p => p.ProductBrandId);
 
-            builder.HasOne(p => p.ProductCategory)
+            builder.HasOne(p => p.ProductCategory )
                 .WithMany()
                 .HasForeignKey(p => p.ProductCategoryId);
 

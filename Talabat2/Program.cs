@@ -30,6 +30,9 @@ using (var scope = app.Services.CreateScope())
     {
         var dbContext = services.GetRequiredService<StoreContext>();
         await dbContext.Database.MigrateAsync();
+        await StoreContextSeed.SeedAsync(dbContext); // seed the database with initial data if it is empty
+
+
     }
     catch (Exception ex)
     {
