@@ -7,7 +7,7 @@ namespace Talabat2.Core.Entities
     public class Product : BaseEntity
     {
         public string Name { get; set; } = null!;    // string not ( string? ) because product name is required and cannot be null
-        public string Description { get; set; } = null!;    
+        public string? Description { get; set; }   
         public decimal Price { get; set; }
         public string PictureUrl { get; set; } = null!;    
 
