@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Talabat2.Core.Repositories.Contract;
+using Talabat2.Repository;
 using Talabat2.Repository.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,7 +11,8 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-
+// Repositories ( allow DI )
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
 // Add DbContext to the services
 builder.Services.AddDbContext<StoreContext>(options =>
