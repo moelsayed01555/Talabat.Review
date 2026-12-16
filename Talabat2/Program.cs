@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Talabat2.apis.Helpers;
 using Talabat2.Core.Repositories.Contract;
 using Talabat2.Repository;
 using Talabat2.Repository.Data;
@@ -13,6 +14,7 @@ builder.Services.AddOpenApi();
 
 // Repositories ( allow DI )
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<PictureUrlResolver>();
 
 // Add DbContext to the services
 builder.Services.AddDbContext<StoreContext>(options =>
@@ -20,6 +22,10 @@ builder.Services.AddDbContext<StoreContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 
 });
+
+// Add AutoMapper to the services
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfiles>());
+
 
 var app = builder.Build();
 
