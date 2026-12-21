@@ -41,5 +41,10 @@ namespace Talabat2.Repository
         {
             return SpecificationsEvaluator<T>.GetQuery(_storeContext.Set<T>().AsQueryable(), spec);  // inputQuery = _storeContext.Set<T>().AsQueryable()
         }
+
+        public async Task<int> CountAsync(ISpecifications<T> spec)
+        {
+            return await ApplySpecification(spec).CountAsync();  // count all items that match the criteria in the spec
+        }
     }
 }

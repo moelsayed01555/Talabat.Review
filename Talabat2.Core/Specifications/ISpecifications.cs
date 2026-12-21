@@ -13,5 +13,17 @@ namespace Talabat2.Core.Specifications
         public List<Expression<Func<T, object>>> Includes { get; set; }   // Includes --> Include Navigation properties (  جلب البيانات المرتبطة بالكيان )
 
 
+        // For Sorting
+        public Expression<Func<T , object>>? OrderBy { get; set; }
+
+        public Expression<Func<T , object>>? OrderByDescending { get; set; }
+
+
+        // For Pagination
+        public int Take { get; set; }  // number of items to take
+        public int Skip { get; set; }  // number of items to skip
+        public bool IsPagingEnabled { get; set; }  // to check if pagination is enabled or not
+
+
     }
 }

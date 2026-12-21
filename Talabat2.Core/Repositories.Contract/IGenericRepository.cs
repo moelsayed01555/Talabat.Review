@@ -15,5 +15,7 @@ namespace Talabat2.Core.Repositories.Contract
         Task<IReadOnlyList<T>> GetAllWithSpecAsync(ISpecifications<T> spec);
 
         Task<T?> GetWithSpecAsync(ISpecifications<T> spec);
+
+        Task<int> CountAsync(ISpecifications<T> spec);   // count all items that match the criteria in the spec
     }
 }
