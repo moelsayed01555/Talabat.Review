@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Talabat2.apis.Errors;
 using Talabat2.apis.Helpers;
 using Talabat2.Core.Repositories.Contract;
 using Talabat2.Repository;
@@ -22,6 +24,24 @@ builder.Services.AddDbContext<StoreContext>(options =>
 
 });
 
+// ---------- API behavior (custom model validation error response) ----------
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.InvalidModelStateResponseFactory = actionContext =>
+    {
+        var errors = actionContext.ModelState
+            .Where(e => e.Value.Errors.Count > 0)
+            .SelectMany(e => e.Value.Errors)
+            .Select(e => e.ErrorMessage)
+            .ToArray();
+
+        return new BadRequestObjectResult(new ApiValidationErrorResponse
+        {
+            Errors = errors
+        });
+    };
+});
+
 // Add AutoMapper to the services
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfiles>());
 
@@ -30,6 +50,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+app.UseStatusCodePagesWithReExecute("/errors/{0}");
 
 // Auto-migrate on startup
 using (var scope = app.Services.CreateScope())
@@ -59,7 +81,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseStatusCodePagesWithReExecute("/errors/{0}");
+
 
 
 app.UseHttpsRedirection();
