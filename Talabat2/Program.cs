@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
 using Talabat2.apis.Errors;
 using Talabat2.apis.Helpers;
 using Talabat2.Core.Repositories.Contract;
@@ -16,6 +17,7 @@ builder.Services.AddControllers();
 // Repositories ( allow DI )
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped<PictureUrlResolver>();
+builder.Services.AddScoped<IBasketRepository, BasketRepository>();
 
 // Add DbContext to the services
 builder.Services.AddDbContext<StoreContext>(options =>
@@ -23,6 +25,17 @@ builder.Services.AddDbContext<StoreContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 
 });
+
+
+// ----- Redis (allow DI) -----
+builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
+{
+    var redisConnection = builder.Configuration.GetConnectionString("Redis");
+    return ConnectionMultiplexer.Connect(redisConnection);  // IConnectionMultiplexer  --> (الاتصال الفعلي بسيرفر Redis)
+}
+    );
+
+
 
 // ---------- API behavior (custom model validation error response) ----------
 builder.Services.Configure<ApiBehaviorOptions>(options =>
